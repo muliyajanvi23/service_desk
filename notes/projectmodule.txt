@@ -1,0 +1,400 @@
+1. Admin
+- Manage Receptionist
+- Manage Technician
+- Manage Customers
+- Manage Services
+- Manage Spare Parts
+- View Reports
+- Dashboard Management
+
+
+
+
+2. Receptionist
+- Customer Registration
+- Mobile Registration
+- Create Repair Request
+- Assign Technician
+- Check Repair Status
+- Generate Invoice
+- Receive Payment
+
+
+
+
+3. Technician
+- View Assigned Repairs
+- Check Mobile Problems
+- Update Repair Status
+- Add Repair Notes
+- Add Used Spare Parts
+- Update Repair Cost
+- Mark Repair Completed
+
+
+
+
+4. Customer
+- Customer Registration/Login
+- View Profile
+- Submit Repair Request
+- Track Repair Status
+- View Repair History
+- View Invoice
+- Payment Details
+
+==========================================================================================================
+=> Project Modules
+
+No.	Module Name	            Description
+
+1	Authentication		Login, Registration, Logout
+2	Admin Dashboard		Total customers, repairs, staff
+3	User Management		Admin, Receptionist, Technician
+4	Customer Management	Add, Edit, Delete, View
+5	Mobile Management	Brand, Model, IMEI, Device
+6	Repair Management	Create and manage repair jobs
+7	Technician Management	Assign and manage technicians
+8	Service Management	Display repair services
+9	Spare Parts Management	Manage parts and stock
+10	Repair Tracking		Track repair progress
+11	Payment Management	Payment and transaction
+12	Invoice Management	Generate customer invoice
+13	Feedback Management	Customer ratings and reviews
+14	Reports			Daily, Monthly, Yearly reports
+
+===================================================================================================================
+MongoDB Database Collections
+
+Collection	               Fields
+
+users	              name, email, password, role
+customers	      name, phone, address
+technicians	      name, phone, specialization
+mobiles	              customerId, brand, model, imei
+repairs	              customerId, mobileId, technicianId, problem, status
+services	      serviceName, description, price
+spareparts	      partName, quantity, price
+repairparts	      repairId, partId, quantity
+payments	      repairId, amount, paymentMethod
+invoices	      repairId, invoiceNumber, total
+feedbacks	      customerId, repairId, rating, comment
+
+=====================================================================================================================
+
+Role-Wise Distribution Functionality
+
+Functionality	  	Admin	Receptionist  Technician       Customer
+Dashboard		✓	✓	       ✓	        ✓
+Manage Staff		✓	—	       —	        —
+Manage Customers	✓	✓	       —	        —
+Manage Mobiles		✓	✓	       View Assigned	Own
+Create Repair		✓	✓	       —	         ✓
+Assign Technician	✓	✓	       —	         —
+Update Repair Status	✓	✓	       ✓	         —
+Manage Services		✓	-	       —	         —
+Manage Spare Parts	✓	—	       View/Request	 —
+Payment Management	✓	✓	       —	        Own
+Invoice Management	✓	✓	       —	        Own
+Feedback	        View	—	       —	        Add
+Reports	                ✓	Limited        Own Jobs 	Own History
+
+=========================================================================================================================
+
+Mobile-Repair-ServiceDesk/
+│
+├── frontend/
+│   │
+│   ├── public/
+│   │   ├── logo.png
+│   │   └── favicon.ico
+│   │
+│   ├── src/
+│   │   │
+│   │   ├── assets/
+│   │   │   ├── images/
+│   │   │   ├── icons/
+│   │   │   └── logo/
+│   │   │
+│   │   ├── components/
+│   │   │   ├── Header.jsx
+│   │   │   ├── Footer.jsx
+│   │   │   ├── Sidebar.jsx
+│   │   │   ├── Navbar.jsx
+│   │   │   ├── Loader.jsx
+│   │   │   ├── ProtectedRoute.jsx
+│   │   │   ├── RoleRoute.jsx
+│   │   │   ├── CommonTable.jsx
+│   │   │   ├── SearchBar.jsx
+│   │   │   ├── Pagination.jsx
+│   │   │   ├── ConfirmDelete.jsx
+│   │   │   ├── StatusBadge.jsx
+│   │   │   └── FormInput.jsx
+│   │   │
+│   │   ├── layouts/
+│   │   │   ├── AdminLayout.jsx
+│   │   │   ├── ReceptionistLayout.jsx
+│   │   │   ├── TechnicianLayout.jsx
+│   │   │   └── CustomerLayout.jsx
+│   │   │
+│   │   ├── pages/
+│   │   │   │
+│   │   │   ├── auth/
+│   │   │   │   ├── Login.jsx
+│   │   │   │   ├── Register.jsx
+│   │   │   │   ├── ForgotPassword.jsx
+│   │   │   │   └── ResetPassword.jsx
+│   │   │   │
+│   │   │   ├── admin/
+│   │   │   │   ├── AdminDashboard.jsx
+│   │   │   │   │
+│   │   │   │   ├── users/
+│   │   │   │   │   ├── UserList.jsx
+│   │   │   │   │   ├── AddUser.jsx
+│   │   │   │   │   ├── EditUser.jsx
+│   │   │   │   │   └── ViewUser.jsx
+│   │   │   │   │
+│   │   │   │   ├── customers/
+│   │   │   │   │   ├── CustomerList.jsx
+│   │   │   │   │   ├── AddCustomer.jsx
+│   │   │   │   │   ├── EditCustomer.jsx
+│   │   │   │   │   └── ViewCustomer.jsx
+│   │   │   │   │
+│   │   │   │   ├── technicians/
+│   │   │   │   │   ├── TechnicianList.jsx
+│   │   │   │   │   ├── AddTechnician.jsx
+│   │   │   │   │   ├── EditTechnician.jsx
+│   │   │   │   │   └── ViewTechnician.jsx
+│   │   │   │   │
+│   │   │   │   ├── receptionists/
+│   │   │   │   │   ├── ReceptionistList.jsx
+│   │   │   │   │   ├── AddReceptionist.jsx
+│   │   │   │   │   ├── EditReceptionist.jsx
+│   │   │   │   │   └── ViewReceptionist.jsx
+│   │   │   │   │
+│   │   │   │   ├── categories/
+│   │   │   │   │   ├── CategoryList.jsx
+│   │   │   │   │   ├── AddCategory.jsx
+│   │   │   │   │   ├── EditCategory.jsx
+│   │   │   │   │   └── ViewCategory.jsx
+│   │   │   │   │
+│   │   │   │   ├── services/
+│   │   │   │   │   ├── ServiceList.jsx
+│   │   │   │   │   ├── AddService.jsx
+│   │   │   │   │   ├── EditService.jsx
+│   │   │   │   │   └── ViewService.jsx
+│   │   │   │   │
+│   │   │   │   ├── spareparts/
+│   │   │   │   │   ├── SparePartList.jsx
+│   │   │   │   │   ├── AddSparePart.jsx
+│   │   │   │   │   ├── EditSparePart.jsx
+│   │   │   │   │   └── ViewSparePart.jsx
+│   │   │   │   │
+│   │   │   │   ├── repairs/
+│   │   │   │   │   ├── RepairList.jsx
+│   │   │   │   │   ├── ViewRepair.jsx
+│   │   │   │   │   ├── AssignTechnician.jsx
+│   │   │   │   │   └── UpdateRepair.jsx
+│   │   │   │   │
+│   │   │   │   ├── payments/
+│   │   │   │   │   ├── PaymentList.jsx
+│   │   │   │   │   └── ViewPayment.jsx
+│   │   │   │   │
+│   │   │   │   ├── invoices/
+│   │   │   │   │   ├── InvoiceList.jsx
+│   │   │   │   │   ├── CreateInvoice.jsx
+│   │   │   │   │   └── ViewInvoice.jsx
+│   │   │   │   │
+│   │   │   │   ├── feedback/
+│   │   │   │   │   ├── FeedbackList.jsx
+│   │   │   │   │   └── ViewFeedback.jsx
+│   │   │   │   │
+│   │   │   ├── reports/
+│   │   │   │   ├── DailyReport.jsx
+│   │   │   │   ├── MonthlyReport.jsx
+│   │   │   │   └── YearlyReport.jsx
+│   │   │   │
+│   │   │   └── profile/
+│   │   │       └── AdminProfile.jsx
+│   │   │
+│   │   ├── receptionist/
+│   │   │   ├── ReceptionistDashboard.jsx
+│   │   │   ├── customers/
+│   │   │   │   ├── CustomerList.jsx
+│   │   │   │   ├── AddCustomer.jsx
+│   │   │   │   ├── EditCustomer.jsx
+│   │   │   │   └── ViewCustomer.jsx
+│   │   │   ├── mobiles/
+│   │   │   │   ├── MobileList.jsx
+│   │   │   │   ├── AddMobile.jsx
+│   │   │   │   ├── EditMobile.jsx
+│   │   │   │   └── ViewMobile.jsx
+│   │   │   ├── repairs/
+│   │   │   │   ├── RepairList.jsx
+│   │   │   │   ├── AddRepair.jsx
+│   │   │   │   ├── EditRepair.jsx
+│   │   │   │   ├── ViewRepair.jsx
+│   │   │   │   ├── AssignTechnician.jsx
+│   │   │   │   └── RepairTracking.jsx
+│   │   │   ├── payments/
+│   │   │   │   ├── PaymentList.jsx
+│   │   │   │   └── AddPayment.jsx
+│   │   │   ├── invoices/
+│   │   │   │   ├── InvoiceList.jsx
+│   │   │   │   ├── CreateInvoice.jsx
+│   │   │   │   └── ViewInvoice.jsx
+│   │   │   └── profile/
+│   │   │       └── ReceptionistProfile.jsx
+│   │   │
+│   │   ├── technician/
+│   │   │   ├── TechnicianDashboard.jsx
+│   │   │   ├── repairs/
+│   │   │   │   ├── MyRepairs.jsx
+│   │   │   │   ├── ViewRepair.jsx
+│   │   │   │   ├── Inspection.jsx
+│   │   │   │   ├── RepairNotes.jsx
+│   │   │   │   ├── UpdateStatus.jsx
+│   │   │   │   └── RepairHistory.jsx
+│   │   │   ├── spareparts/
+│   │   │   │   ├── SparePartList.jsx
+│   │   │   │   └── RequestSparePart.jsx
+│   │   │   └── profile/
+│   │   │       └── TechnicianProfile.jsx
+│   │   │
+│   │   ├── customer/
+│   │   │   ├── CustomerDashboard.jsx
+│   │   │   ├── mobiles/
+│   │   │   │   ├── MyMobiles.jsx
+│   │   │   │   ├── AddMobile.jsx
+│   │   │   │   └── EditMobile.jsx
+│   │   │   ├── repairs/
+│   │   │   │   ├── NewRepairRequest.jsx
+│   │   │   │   ├── MyRepairRequests.jsx
+│   │   │   │   ├── TrackRepair.jsx
+│   │   │   │   └── RepairHistory.jsx
+│   │   │   ├── services/
+│   │   │   │   └── ServiceList.jsx
+│   │   │   ├── payments/
+│   │   │   │   └── MyPayments.jsx
+│   │   │   ├── invoices/
+│   │   │   │   └── MyInvoices.jsx
+│   │   │   ├── feedback/
+│   │   │   │   ├── AddFeedback.jsx
+│   │   │   │   └── MyFeedback.jsx
+│   │   │   └── profile/
+│   │   │       └── CustomerProfile.jsx
+│   │   │
+│   │   ├── routes/
+│   │   │   └── AppRoutes.jsx
+│   │   │
+│   │   ├── context/
+│   │   │   └── AuthContext.jsx
+│   │   │
+│   │   ├── services/
+│   │   │   ├── api.js
+│   │   │   ├── authService.js
+│   │   │   ├── userService.js
+│   │   │   ├── customerService.js
+│   │   │   ├── mobileService.js
+│   │   │   ├── repairService.js
+│   │   │   ├── technicianService.js
+│   │   │   ├── serviceService.js
+│   │   │   ├── sparePartService.js
+│   │   │   ├── paymentService.js
+│   │   │   ├── invoiceService.js
+│   │   │   ├── feedbackService.js
+│   │   │   └── reportService.js
+│   │   │
+│   │   ├── styles/
+│   │   │   ├── global.css
+│   │   │   ├── auth.css
+│   │   │   ├── dashboard.css
+│   │   │   ├── sidebar.css
+│   │   │   ├── forms.css
+│   │   │   └── responsive.css
+│   │   │
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   │
+│   └── package.json
+│
+├── backend/
+│   │
+│   ├── config/
+│   │   ├── db.js
+│   │   └── cloudinary.js
+│   │
+│   ├── models/
+│   │   ├── User.js
+│   │   ├── Customer.js
+│   │   ├── Technician.js
+│   │   ├── Mobile.js
+│   │   ├── Repair.js
+│   │   ├── Category.js
+│   │   ├── Service.js
+│   │   ├── SparePart.js
+│   │   ├── RepairPart.js
+│   │   ├── Payment.js
+│   │   ├── Invoice.js
+│   │   ├── Feedback.js
+│   │   └── Notification.js
+│   │
+│   ├── controllers/
+│   │   ├── authController.js
+│   │   ├── userController.js
+│   │   ├── adminController.js
+│   │   ├── receptionistController.js
+│   │   ├── technicianController.js
+│   │   ├── customerController.js
+│   │   ├── mobileController.js
+│   │   ├── repairController.js
+│   │   ├── categoryController.js
+│   │   ├── serviceController.js
+│   │   ├── sparePartController.js
+│   │   ├── repairPartController.js
+│   │   ├── paymentController.js
+│   │   ├── invoiceController.js
+│   │   ├── feedbackController.js
+│   │   ├── notificationController.js
+│   │   └── reportController.js
+│   │
+│   ├── routes/
+│   │   ├── authRoutes.js
+│   │   ├── userRoutes.js
+│   │   ├── adminRoutes.js
+│   │   ├── receptionistRoutes.js
+│   │   ├── technicianRoutes.js
+│   │   ├── customerRoutes.js
+│   │   ├── mobileRoutes.js
+│   │   ├── repairRoutes.js
+│   │   ├── categoryRoutes.js
+│   │   ├── serviceRoutes.js
+│   │   ├── sparePartRoutes.js
+│   │   ├── repairPartRoutes.js
+│   │   ├── paymentRoutes.js
+│   │   ├── invoiceRoutes.js
+│   │   ├── feedbackRoutes.js
+│   │   ├── notificationRoutes.js
+│   │   └── reportRoutes.js
+│   │
+│   ├── middleware/
+│   │   ├── authMiddleware.js
+│   │   ├── roleMiddleware.js
+│   │   ├── errorMiddleware.js
+│   │   └── uploadMiddleware.js
+│   │
+│   ├── utils/
+│   │   ├── generateInvoice.js
+│   │   ├── generateToken.js
+│   │   └── sendNotification.js
+│   │
+│   ├── uploads/
+│   │   ├── mobiles/
+│   │   └── profiles/
+│   │
+│   ├── .env
+│   ├── .gitignore
+│   ├── server.js
+│   └── package.json
+│
+└── README.md

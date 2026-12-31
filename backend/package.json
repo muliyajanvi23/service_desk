@@ -1,0 +1,43 @@
+{
+  "name": "mobile-repair-shop-backend",
+  "version": "1.0.0",
+  "description": "Mobile Repair Shop ServiceDesk Backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "seed:users": "node seeders/runSeeders.js",
+    "seed:customers": "node seeders/customerSeeder.js",
+    "seed:technicians": "node seeders/technicianSeeder.js",
+    "seed:mobiles": "node seeders/mobileSeeder.js",
+    "seed:repairs": "node seeders/repairSeeder.js",
+    "seed:categories": "node seeders/categorySeeder.js",
+    "seed:services": "node seeders/serviceSeeder.js",
+    "seed:spareparts": "node seeders/sparePartSeeder.js",
+    "seed:repairparts": "node seeders/repairPartSeeder.js",
+    "seed:payments": "node seeders/paymentSeeder.js",
+    "seed:invoices": "node seeders/invoiceSeeder.js",
+    "seed:feedbacks": "node seeders/feedbackSeeder.js",
+    "seed:notifications": "node seeders/notificationSeeder.js"
+  },
+  "keywords": [
+    "mobile-repair",
+    "servicedesk",
+    "nodejs",
+    "mongodb"
+  ],
+  "author": "BCA Student",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "multer": "^2.5.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
