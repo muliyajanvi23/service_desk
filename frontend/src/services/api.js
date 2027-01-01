@@ -1,67 +1,44 @@
-import axios from "axios";
+const API_BASE_URL = "http://localhost:5000/api";
 
-const api = axios.create({
+const apiRequest = async (endpoint, options = {}) => {
+  const token = localStorage.getItem("token");
 
-  baseURL:
-    import.meta.env.VITE_API_URL ||
-    "http://localhost:5000/api"
+  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...(token && { Authorization: `Bearer ${token}` }),
+      ...options.headers,
+    },
+  });
 
-});
+  const data = await response.json().catch(() => ({}));
 
-// Request Interceptor
-api.interceptors.request.use(
-
-  (config) => {
-
-    const token = localStorage.getItem("token");
-
-    if (token) {
-
-      config.headers.Authorization = `Bearer ${token}`;
-
-    }
-
-    return config;
-
-  },
-
-  (error) => {
-
-    return Promise.reject(error);
-
+  if (!response.ok) {
+    throw new Error(data.message || "Something went wrong");
   }
 
-);
+  return data;
+};
 
-// Response Interceptor
-api.interceptors.response.use(
+const api = {
+  get: (endpoint) =>
+    apiRequest(endpoint, { method: "GET" }),
 
-  (response) => {
+  post: (endpoint, data) =>
+    apiRequest(endpoint, {
+      method: "POST",
+      body: JSON.stringify(data),
+    }),
 
-    return response;
+  put: (endpoint, data) =>
+    apiRequest(endpoint, {
+      method: "PUT",
+      body: JSON.stringify(data),
+    }),
 
-  },
-
-  (error) => {
-
-    if (error.response?.status === 401) {
-
-      localStorage.removeItem("token");
-
-      localStorage.removeItem("user");
-
-      if (!location.pathname.includes("/login")) {
-
-        location.href = "/login";
-
-      }
-
-    }
-
-    return Promise.reject(error);
-
-  }
-
-);
+  delete: (endpoint) =>
+    apiRequest(endpoint, { method: "DELETE" }),
+};
 
 export default api;

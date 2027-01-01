@@ -1,16 +1,14 @@
+
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import EntityPage from "../../../components/EntityPage";
-import {
-  getAllUsers,
-  deleteUser
-} from "../../../services/userService";
+import userService from "../../../services/userService";
 
 const ReceptionistList = () => {
   const navigate = useNavigate();
 
   const getReceptionists = async () => {
-    const response = await getAllUsers();
+    const response = await userService.getUsers();
 
     const users =
       response.data?.data ||
@@ -43,7 +41,7 @@ const ReceptionistList = () => {
       onView={(item) =>
         navigate(`/admin/receptionists/view/${item._id}`)
       }
-      onDelete={deleteUser}
+      onDelete={(id) => userService.deleteUser(id)}
     />
   );
 };

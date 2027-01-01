@@ -1,37 +1,30 @@
 import api from "./api";
 
-// Get All Payments
-export const getAllPayments = async () => {
-  const response = await api.get("/payments");
-  return response.data;
+const paymentService = {
+  // Get All Payments
+  getPayments: async () => {
+    return await api.get("/payments");
+  },
+
+  // Get Payment By ID
+  getPaymentById: async (id) => {
+    return await api.get(`/payments/${id}`);
+  },
+
+  // Add Payment
+  addPayment: async (paymentData) => {
+    return await api.post("/payments", paymentData);
+  },
+
+  // Update Payment
+  updatePayment: async (id, paymentData) => {
+    return await api.put(`/payments/${id}`, paymentData);
+  },
+
+  // Delete Payment
+  deletePayment: async (id) => {
+    return await api.delete(`/payments/${id}`);
+  },
 };
 
-// Get Payment By ID
-export const getPaymentById = async (id) => {
-  const response = await api.get(`/payments/${id}`);
-  return response.data;
-};
-
-// Get My Payments
-export const getMyPayments = async () => {
-  const response = await api.get("/payments/my-payments");
-  return response.data;
-};
-
-// Create Payment
-export const createPayment = async (data) => {
-  const response = await api.post("/payments", data);
-  return response.data;
-};
-
-// Update Payment
-export const updatePayment = async (id, data) => {
-  const response = await api.put(`/payments/${id}`, data);
-  return response.data;
-};
-
-// Delete Payment
-export const deletePayment = async (id) => {
-  const response = await api.delete(`/payments/${id}`);
-  return response.data;
-};
+export default paymentService;

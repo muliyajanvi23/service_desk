@@ -1,9 +1,9 @@
 
 import React, { useState } from "react";
 
-import CommonTable from "../../components/CommonTable";
-import SearchBar from "../../components/SearchBar";
-import ConfirmDelete from "../../components/ConfirmDelete";
+import CommonTable from "../../../components/CommonTable";
+import SearchBar from "../../../components/SearchBar";
+import ConfirmDelete from "../../../components/ConfirmDelete";
 
 const Customers = () => {
 

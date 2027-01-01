@@ -10,7 +10,8 @@ const AddTechnician = () => {
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
-    specialization: ""
+    specialization: "",
+    experience: ""
   });
 
   const [error, setError] = useState("");
@@ -33,7 +34,7 @@ const AddTechnician = () => {
       navigate("/admin/technicians");
     } catch (err) {
       setError(
-        err.response?.data?.message ||
+        err.message ||
         "Technician creation failed."
       );
     }
@@ -68,6 +69,16 @@ const AddTechnician = () => {
           name="specialization"
           placeholder="e.g. Display, Battery, Software"
           value={formData.specialization}
+          onChange={handleChange}
+          required
+        />
+
+        <label>Experience (years)</label>
+        <input
+          type="number"
+          name="experience"
+          min="0"
+          value={formData.experience}
           onChange={handleChange}
           required
         />

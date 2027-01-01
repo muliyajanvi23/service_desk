@@ -1,0 +1,64 @@
+.form-container {
+  width: min(100%, 900px);
+  margin: 18px 0 28px;
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid #e6ebf2;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 24px #1828420a;
+}
+.form-container h2 { margin: 0 0 22px; color: #1b2a40; font-size: 21px; letter-spacing: -.03em; }
+.form-group { min-width: 0; margin-bottom: 17px; }
+.form-group label { display: block; margin-bottom: 7px; color: #48586f; font-size: 12px; font-weight: 700; }
+.form-control, .form-group input:not([type="checkbox"]):not([type="radio"]), .form-group select, .form-group textarea,
+.form-container input:not([type="checkbox"]):not([type="radio"]), .form-container select, .form-container textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  outline: 0;
+  background: #fff;
+  color: #26364c;
+  font-size: 13px;
+  transition: border .15s ease, box-shadow .15s ease;
+}
+.form-control:focus, .form-group input:focus, .form-group select:focus, .form-group textarea:focus,
+.form-container input:focus, .form-container select:focus, .form-container textarea:focus {
+  border-color: #6d92e8;
+  box-shadow: 0 0 0 3px #3468dc19;
+}
+.form-container textarea, textarea.form-control { min-height: 104px; resize: vertical; }
+.form-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+.form-actions button, .form-container button[type="submit"], .page-heading > button {
+  min-height: 39px;
+  padding: 9px 15px;
+  border: 0;
+  border-radius: 8px;
+  background: #3468dc;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 750;
+  box-shadow: 0 4px 10px #3468dc20;
+}
+.form-actions button:hover, .form-container button[type="submit"]:hover, .page-heading > button:hover { background: #2757c4; }
+.form-container button:disabled { opacity: .65; cursor: wait; }
+.search-box { display: flex; width: min(100%, 360px); min-height: 40px; align-items: center; gap: 9px; margin: 13px 0 16px; padding: 0 12px; border: 1px solid #e0e6ef; border-radius: 9px; background: white; color: #8a97a9; }
+.search-box svg { flex: 0 0 auto; font-size: 12px; }
+.search-box input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: #35445a; font-size: 12px; }
+.entity-page { min-width: 0; }
+.page-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 12px; }
+.page-heading h1, .page-heading h2, .entity-page h1, .entity-page h2 { margin: 0; color: #1b2a40; font-size: 22px; letter-spacing: -.03em; }
+.page-heading > button { display: inline-flex; align-items: center; gap: 7px; }
+.admin-form-page { max-width: 1100px; margin: 0 auto; padding: 8px 0 28px; }
+.admin-form-page__eyebrow { margin: 0 0 5px; color: #8995a7; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.admin-form-page__back { display: inline-flex; min-height: 36px; align-items: center; gap: 7px; padding: 8px 12px; border: 1px solid #e0e6ef; border-radius: 8px; background: white; color: #53647c; font-size: 11px; font-weight: 700; }
+.admin-form-page__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+.admin-form-page__wide { grid-column: 1 / -1; }
+.form-actions .admin-form-page__cancel { border: 1px solid #dfe5ee; background: #fff; color: #596981; box-shadow: none; }
+.form-actions .admin-form-page__cancel:hover { background: #f5f7fa; }
+@media (max-width: 640px) {
+  .admin-form-page__grid { grid-template-columns: 1fr; }
+  .admin-form-page__wide { grid-column: auto; }
+  .admin-form-page .page-heading { align-items: flex-start; }
+}

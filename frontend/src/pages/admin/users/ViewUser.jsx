@@ -1,36 +1,82 @@
+
 import React, { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
-import { getUserById } from "../../../services/userService";
+import { Link, useParams } from "react-router-dom";
 
 const ViewUser = () => {
   const { id } = useParams();
   const [user, setUser] = useState(null);
-  const [error, setError] = useState("");
 
   useEffect(() => {
-    getUserById(id)
-      .then((response) => {
-        setUser(
-          response.data?.data ||
-          response.data?.user ||
-          response.data
-        );
-      })
-      .catch(() => setError("User not found."));
+    const users = JSON.parse(
+      localStorage.getItem("users") || "[]"
+    );
+
+    const selectedUser = users.find(
+      (item) => String(item.id) === String(id)
+    );
+
+    setUser(selectedUser || null);
   }, [id]);
 
-  if (error) return <p className="error-text">{error}</p>;
-  if (!user) return <p>Loading user...</p>;
+  if (!user) {
+    return (
+      <div className="page-container">
+        <h2>User Not Found</h2>
+
+        <Link to="/admin/users" className="btn btn-primary">
+          Back to Users
+        </Link>
+      </div>
+    );
+  }
 
   return (
-    <div className="details-container">
-      <h2>User Details</h2>
+    <div className="page-container">
 
-      <p><strong>Name:</strong> {user.name}</p>
-      <p><strong>Email:</strong> {user.email}</p>
-      <p><strong>Role:</strong> {user.role}</p>
+      <div className="page-header">
+        <h2>User Details</h2>
 
-      <Link to="/admin/users">Back to Users</Link>
+        <Link to="/admin/users" className="btn btn-secondary">
+          Back
+        </Link>
+      </div>
+
+      <div className="details-card">
+
+        <div className="detail-row">
+          <strong>User ID:</strong>
+          <span>{user.id}</span>
+        </div>
+
+        <div className="detail-row">
+          <strong>Name:</strong>
+          <span>{user.name}</span>
+        </div>
+
+        <div className="detail-row">
+          <strong>Email:</strong>
+          <span>{user.email}</span>
+        </div>
+
+        <div className="detail-row">
+          <strong>Role:</strong>
+          <span>{user.role}</span>
+        </div>
+
+        <div className="detail-row">
+          <strong>Status:</strong>
+          <span>Active</span>
+        </div>
+
+        <Link
+          to={`/admin/users/edit/${user.id}`}
+          className="btn btn-warning"
+        >
+          Edit User
+        </Link>
+
+      </div>
+
     </div>
   );
 };

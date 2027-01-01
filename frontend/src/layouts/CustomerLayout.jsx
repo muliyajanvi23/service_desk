@@ -29,6 +29,7 @@ const CustomerLayout = () => {
         <Sidebar
           role="customer"
           isOpen={sidebarOpen}
+          onNavigate={() => setSidebarOpen(false)}
         />
 
         <div className="dashboard-content">

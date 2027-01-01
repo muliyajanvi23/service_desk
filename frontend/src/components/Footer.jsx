@@ -1,13 +1,10 @@
-
 import React from "react";
 
 function Footer() {
   return (
-    <footer className="main-footer">
-      <p>
-        © 2026 Mobile Repair ServiceDesk.
-        All Rights Reserved.
-      </p>
+    <footer className="admin-footer">
+      <span>© {new Date().getFullYear()} Mobile Repair ServiceDesk</span>
+      <span>Operations workspace</span>
     </footer>
   );
 }

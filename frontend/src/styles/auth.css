@@ -1,73 +1,63 @@
-
 .auth-container {
   min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 20px;
-  background: linear-gradient(135deg, #dbeafe, #eef2ff);
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
 }
 
 .auth-card {
   width: 100%;
   max-width: 430px;
-  background: white;
   padding: 35px;
+  background: #ffffff;
   border-radius: 12px;
-  box-shadow: 0 5px 25px rgba(0,0,0,0.1);
-}
-
-.auth-logo {
-  text-align: center;
-  margin-bottom: 25px;
-}
-
-.auth-logo h2 {
-  color: #2563eb;
-  margin-bottom: 8px;
-}
-
-.auth-logo p {
-  color: #64748b;
-  font-size: 13px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
 }
 
 .auth-card h2 {
+  text-align: center;
+  color: #1e3a8a;
   margin-bottom: 10px;
 }
 
-.auth-subtitle {
+.auth-card p {
+  text-align: center;
   color: #64748b;
-  margin-bottom: 25px;
+  margin-bottom: 20px;
 }
 
-.auth-btn {
+.auth-card .form-group {
+  margin-bottom: 18px;
+}
+
+.auth-card label {
+  display: block;
+  margin-bottom: 7px;
+  font-weight: 500;
+}
+
+.auth-card input {
   width: 100%;
   padding: 12px;
-  background: #2563eb;
-  color: white;
-  border: none;
+  border: 1px solid #cbd5e1;
   border-radius: 6px;
-  font-size: 16px;
+  outline: none;
 }
 
-.auth-btn:hover {
-  background: #1d4ed8;
+.auth-card input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
-.auth-footer {
-  text-align: center;
-  margin-top: 20px;
-  font-size: 14px;
+.auth-card .btn {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
 }
 
-.auth-footer a {
+.auth-card a {
   color: #2563eb;
-  font-weight: bold;
-}
-
-@media (max-width: 480px) {
-  .auth-card {
-    padding: 22px;
-  }
+  font-weight: 500;
 }

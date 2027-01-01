@@ -1,62 +1,45 @@
 import React, { useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
-import { resetPassword } from "../../services/authService";
+import { Link, useNavigate } from "react-router-dom";
 
 const ResetPassword = () => {
-  const { token } = useParams();
   const navigate = useNavigate();
 
-  const [formData, setFormData] = useState({
-    password: "",
-    confirmPassword: ""
-  });
-
-  const [error, setError] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [message, setMessage] = useState("");
-  const [loading, setLoading] = useState(false);
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
-
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
 
-    setError("");
-    setMessage("");
-
-    if (formData.password !== formData.confirmPassword) {
-      setError("Passwords do not match.");
+    if (password.length < 6) {
+      setMessage("Password must be at least 6 characters.");
       return;
     }
 
-    try {
-      setLoading(true);
-
-      const response = await resetPassword({
-        token,
-        password: formData.password
-      });
-
-      setMessage(
-        response.message || "Password reset successful."
-      );
-
-      setTimeout(() => {
-        navigate("/login");
-      }, 1500);
-
-    } catch (err) {
-      setError(
-        err.response?.data?.message ||
-        "Password reset failed."
-      );
-    } finally {
-      setLoading(false);
+    if (password !== confirmPassword) {
+      setMessage("Password and confirm password do not match.");
+      return;
     }
+
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+
+    const userIndex = users.findIndex(
+      (user) => user.email === email
+    );
+
+    if (userIndex === -1) {
+      setMessage("Email address not found.");
+      return;
+    }
+
+    users[userIndex].password = password;
+
+    localStorage.setItem("users", JSON.stringify(users));
+
+    alert("Password reset successfully!");
+
+    navigate("/login");
   };
 
   return (
@@ -64,42 +47,55 @@ const ResetPassword = () => {
       <div className="auth-card">
         <h2>Reset Password</h2>
 
-        {error && <p className="error-text">{error}</p>}
-        {message && <p className="success-text">{message}</p>}
+        {message && (
+          <div className="alert alert-danger">
+            {message}
+          </div>
+        )}
 
         <form onSubmit={handleSubmit}>
           <div className="form-group">
-            <label>New Password</label>
+            <label>Email Address</label>
+            <input
+              type="email"
+              className="form-control"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Enter registered email"
+              required
+            />
+          </div>
 
+          <div className="form-group">
+            <label>New Password</label>
             <input
               type="password"
-              name="password"
+              className="form-control"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter new password"
-              value={formData.password}
-              onChange={handleChange}
               required
             />
           </div>
 
           <div className="form-group">
             <label>Confirm Password</label>
-
             <input
               type="password"
-              name="confirmPassword"
+              className="form-control"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="Confirm new password"
-              value={formData.confirmPassword}
-              onChange={handleChange}
               required
             />
           </div>
 
-          <button type="submit" disabled={loading}>
-            {loading ? "Resetting..." : "Reset Password"}
+          <button type="submit" className="btn btn-primary">
+            Reset Password
           </button>
         </form>
 
-        <p>
+        <p className="mt-3">
           <Link to="/login">Back to Login</Link>
         </p>
       </div>

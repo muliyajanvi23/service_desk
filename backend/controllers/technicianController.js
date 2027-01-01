@@ -5,8 +5,7 @@ const Repair = require("../models/Repair");
 // GET ALL TECHNICIANS
 const getAllTechnicians = async (req, res) => {
     try {
-        const technicians = await Technician.find()
-            .populate("userId", "name email");
+        const technicians = await Technician.find().sort({ createdAt: -1 });
 
         res.status(200).json({
             success: true,
@@ -24,8 +23,7 @@ const getAllTechnicians = async (req, res) => {
 // GET TECHNICIAN BY ID
 const getTechnicianById = async (req, res) => {
     try {
-        const technician = await Technician.findById(req.params.id)
-            .populate("userId", "name email");
+        const technician = await Technician.findById(req.params.id);
 
         if (!technician) {
             return res.status(404).json({

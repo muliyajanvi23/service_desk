@@ -29,6 +29,7 @@ const ReceptionistLayout = () => {
         <Sidebar
           role="receptionist"
           isOpen={sidebarOpen}
+          onNavigate={() => setSidebarOpen(false)}
         />
 
         <div className="dashboard-content">

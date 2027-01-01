@@ -12,7 +12,8 @@ const TechnicianList = () => {
   const columns = [
     { key: "name", label: "Technician Name" },
     { key: "phone", label: "Phone" },
-    { key: "specialization", label: "Specialization" }
+    { key: "specialization", label: "Specialization" },
+    { key: "experience", label: "Experience (years)" }
   ];
 
   return (

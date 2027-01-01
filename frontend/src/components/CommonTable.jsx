@@ -1,16 +1,20 @@
 
 import React from "react";
 
-function CommonTable({ columns = [], data = [], onEdit, onDelete }) {
+const CommonTable = ({
+  columns = [],
+  data = [],
+  actions
+}) => {
   return (
-    <div className="table-container">
-      <table>
+    <div className="table-responsive">
+      <table className="common-table">
         <thead>
           <tr>
             {columns.map((column, index) => (
               <th key={index}>{column.label}</th>
             ))}
-            <th>Action</th>
+            {actions && <th>Actions</th>}
           </tr>
         </thead>
 
@@ -24,27 +28,15 @@ function CommonTable({ columns = [], data = [], onEdit, onDelete }) {
                   </td>
                 ))}
 
-                <td>
-                  <button
-                    className="edit-btn"
-                    onClick={() => onEdit?.(row)}
-                  >
-                    Edit
-                  </button>
-
-                  <button
-                    className="delete-btn"
-                    onClick={() => onDelete?.(row)}
-                  >
-                    Delete
-                  </button>
-                </td>
+                {actions && (
+                  <td>{actions(row)}</td>
+                )}
               </tr>
             ))
           ) : (
             <tr>
-              <td colSpan={columns.length + 1}>
-                No Data Found
+              <td colSpan={columns.length + (actions ? 1 : 0)}>
+                No records found
               </td>
             </tr>
           )}
@@ -52,6 +44,6 @@ function CommonTable({ columns = [], data = [], onEdit, onDelete }) {
       </table>
     </div>
   );
-}
+};
 
 export default CommonTable;

@@ -1,27 +1,33 @@
-
 import React from "react";
-import { FaMobileAlt, FaBell, FaUserCircle } from "react-icons/fa";
+import { FaBars, FaMobileAlt } from "react-icons/fa";
+import { useAuth } from "../context/AuthContext";
 
-function Header() {
+function Header({ onMenuClick }) {
+  const { user } = useAuth();
+  const initials = (user?.name || "Admin")
+    .split(/\s+/)
+    .map((part) => part[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+
   return (
-    <header className="main-header">
-
-      <div className="header-logo">
-        <FaMobileAlt size={28} />
-        <h2>Mobile Repair ServiceDesk</h2>
+    <header className="admin-topbar">
+      <div className="admin-topbar__brand">
+        <button className="admin-topbar__menu" type="button" aria-label="Open navigation" onClick={onMenuClick}>
+          <FaBars />
+        </button>
+        <span className="admin-topbar__mobile-mark"><FaMobileAlt /></span>
+        <span className="admin-topbar__brand-copy"><strong>Mobile Repair</strong><small>Service desk</small></span>
       </div>
-
-      <div className="header-right">
-
-        <FaBell size={20} />
-
-        <div className="header-user">
-          <FaUserCircle size={25} />
-          <span>Admin</span>
+      <div className="admin-topbar__right">
+        <span className="admin-topbar__status"><i /> System online</span>
+        <span className="admin-topbar__divider" />
+        <div className="admin-topbar__user">
+          <span className="admin-topbar__avatar">{initials}</span>
+          <span><strong>{user?.name || "Administrator"}</strong><small>{user?.role || "admin"}</small></span>
         </div>
-
       </div>
-
     </header>
   );
 }

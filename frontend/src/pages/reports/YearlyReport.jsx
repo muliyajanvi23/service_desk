@@ -1,107 +1,80 @@
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 
-function YearlyReport() {
-  const [repairs, setRepairs] = useState([]);
-  const [payments, setPayments] = useState([]);
-
-  useEffect(() => {
-    setRepairs(JSON.parse(localStorage.getItem("repairs")) || []);
-    setPayments(JSON.parse(localStorage.getItem("payments")) || []);
-  }, []);
+const YearlyReport = () => {
+  const repairs = JSON.parse(localStorage.getItem("repairs") || "[]");
+  const payments = JSON.parse(localStorage.getItem("payments") || "[]");
 
   const currentYear = new Date().getFullYear();
 
   const yearlyRepairs = repairs.filter((item) => {
-    if (!item.repairDate) return false;
-
-    const date = new Date(item.repairDate + "T00:00:00");
-
+    const date = new Date(item.createdAt || item.date || 0);
     return date.getFullYear() === currentYear;
   });
 
   const yearlyPayments = payments.filter((item) => {
-    if (!item.paymentDate) return false;
-
-    const date = new Date(item.paymentDate + "T00:00:00");
-
+    const date = new Date(item.createdAt || item.date || 0);
     return date.getFullYear() === currentYear;
   });
 
-  const completed = yearlyRepairs.filter(
-    (item) => item.status === "Completed" ||
-              item.status === "Delivered"
-  ).length;
-
-  const revenue = yearlyPayments
-    .filter((item) => item.status === "Paid")
-    .reduce((sum, item) => sum + Number(item.amount || 0), 0);
+  const totalAmount = yearlyPayments.reduce(
+    (sum, item) => sum + Number(item.amount || 0),
+    0
+  );
 
   return (
     <div className="page-container">
       <h2>Yearly Report</h2>
-
-      <p><strong>Year:</strong> {currentYear}</p>
+      <p>Financial Year Report: {currentYear}</p>
 
       <div className="dashboard-cards">
         <div className="dashboard-card">
-          <h3>Yearly Repairs</h3>
-          <h2>{yearlyRepairs.length}</h2>
+          <h3>{yearlyRepairs.length}</h3>
+          <p>Total Repairs</p>
         </div>
 
         <div className="dashboard-card">
-          <h3>Completed Repairs</h3>
-          <h2>{completed}</h2>
+          <h3>{yearlyPayments.length}</h3>
+          <p>Total Payments</p>
         </div>
 
         <div className="dashboard-card">
-          <h3>Yearly Revenue</h3>
-          <h2>₹{revenue}</h2>
-        </div>
-
-        <div className="dashboard-card">
-          <h3>Total Payments</h3>
-          <h2>{yearlyPayments.length}</h2>
+          <h3>₹{totalAmount}</h3>
+          <p>Yearly Collection</p>
         </div>
       </div>
 
-      <h3>Yearly Repair Details</h3>
+      <h3>Yearly Payment Details</h3>
 
-      <div className="table-responsive">
-        <table className="data-table">
-          <thead>
-            <tr>
-              <th>Customer</th>
-              <th>Mobile</th>
-              <th>Problem</th>
-              <th>Technician</th>
-              <th>Status</th>
-              <th>Date</th>
-            </tr>
-          </thead>
+      <table className="common-table">
+        <thead>
+          <tr>
+            <th>Payment ID</th>
+            <th>Customer</th>
+            <th>Amount</th>
+            <th>Status</th>
+          </tr>
+        </thead>
 
-          <tbody>
-            {yearlyRepairs.length > 0 ? (
-              yearlyRepairs.map((item) => (
-                <tr key={item.id}>
-                  <td>{item.customerName}</td>
-                  <td>{item.mobileBrand} {item.mobileModel}</td>
-                  <td>{item.problem}</td>
-                  <td>{item.technicianName || "Not Assigned"}</td>
-                  <td>{item.status}</td>
-                  <td>{item.repairDate}</td>
-                </tr>
-              ))
-            ) : (
-              <tr>
-                <td colSpan="6">No yearly records found.</td>
+        <tbody>
+          {yearlyPayments.length > 0 ? (
+            yearlyPayments.map((payment, index) => (
+              <tr key={payment.id || index}>
+                <td>{payment.id || index + 1}</td>
+                <td>{payment.customerName || "N/A"}</td>
+                <td>₹{payment.amount || 0}</td>
+                <td>{payment.status || "Paid"}</td>
               </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+            ))
+          ) : (
+            <tr>
+              <td colSpan="4">No payments found this year.</td>
+            </tr>
+          )}
+        </tbody>
+      </table>
     </div>
   );
-}
+};
 
 export default YearlyReport;

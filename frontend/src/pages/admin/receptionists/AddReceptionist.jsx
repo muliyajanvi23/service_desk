@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { createUser } from "../../../services/userService";
-
+import userService from "../../../services/userService";
 const AddReceptionist = () => {
   const navigate = useNavigate();
 
@@ -25,7 +24,7 @@ const AddReceptionist = () => {
     e.preventDefault();
 
     try {
-      await createUser(formData);
+     await userService.addUser(formData);
 
       alert("Receptionist added successfully!");
 

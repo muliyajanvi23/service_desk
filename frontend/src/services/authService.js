@@ -1,34 +1,36 @@
 import api from "./api";
 
-// User Login
-export const loginUser = async (userData) => {
-  const response = await api.post("/auth/login", userData);
-  return response.data;
+const authService = {
+  // User Registration
+  register: async (userData) => {
+    return await api.post("/auth/register", userData);
+  },
+
+  // User Login
+  login: async (loginData) => {
+    const response = await api.post("/auth/login", loginData);
+
+    if (response.token) {
+      localStorage.setItem("token", response.token);
+    }
+
+    if (response.user) {
+      localStorage.setItem("user", JSON.stringify(response.user));
+    }
+
+    return response;
+  },
+
+  // Get Logged In User Profile
+  getProfile: async () => {
+    return await api.get("/auth/profile");
+  },
+
+  // Logout
+  logout: () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+  },
 };
 
-// User Registration
-export const registerUser = async (userData) => {
-  const response = await api.post("/auth/register", userData);
-  return response.data;
-};
-
-// Forgot Password
-export const forgotPassword = async (email) => {
-  const response = await api.post("/auth/forgot-password", {
-    email
-  });
-
-  return response.data;
-};
-
-// Reset Password
-export const resetPassword = async (data) => {
-  const response = await api.post("/auth/reset-password", data);
-  return response.data;
-};
-
-// Get Logged In User
-export const getMyProfile = async () => {
-  const response = await api.get("/auth/profile");
-  return response.data;
-};
+export default authService;

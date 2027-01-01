@@ -1,13 +1,20 @@
 
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
+import authService from "../../services/authService";
 import "../../styles/auth.css";
 
 function Login() {
+  const navigate = useNavigate();
+  const { login } = useAuth();
+
   const [formData, setFormData] = useState({
     email: "",
     password: ""
   });
+  const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -16,17 +23,31 @@ function Login() {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
+    setSubmitting(true);
+    try {
+      const response = await authService.login(formData);
+      const user = response.data;
+      login(user, response.token);
 
-    console.log("Login Data:", formData);
-
-    alert("Login form submitted successfully!");
+      const destinations = {
+        admin: "/admin",
+        receptionist: "/receptionist",
+        technician: "/technician",
+        customer: "/customer"
+      };
+      navigate(destinations[user.role] || "/");
+    } catch (err) {
+      setError(err.message || "Login failed. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
     <div className="auth-container">
-
       <div className="auth-card">
 
         <div className="auth-logo">
@@ -41,9 +62,10 @@ function Login() {
 
         <form onSubmit={handleSubmit}>
 
+          {error && <p className="error-text">{error}</p>}
+
           <div className="form-group">
             <label>Email Address</label>
-
             <input
               type="email"
               name="email"
@@ -56,7 +78,6 @@ function Login() {
 
           <div className="form-group">
             <label>Password</label>
-
             <input
               type="password"
               name="password"
@@ -67,8 +88,8 @@ function Login() {
             />
           </div>
 
-          <button type="submit" className="auth-btn">
-            Login
+          <button type="submit" className="auth-btn" disabled={submitting}>
+            {submitting ? "Logging in..." : "Login"}
           </button>
 
         </form>
@@ -79,7 +100,6 @@ function Login() {
         </p>
 
       </div>
-
     </div>
   );
 }

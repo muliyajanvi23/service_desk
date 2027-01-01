@@ -35,6 +35,7 @@ const ViewTechnician = () => {
         <strong>Specialization:</strong>{" "}
         {technician.specialization}
       </p>
+      <p><strong>Experience:</strong> {technician.experience} years</p>
 
       <Link to="/admin/technicians">
         Back to Technicians

@@ -1,9 +1,6 @@
+
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import {
-  getUserById,
-  updateUser
-} from "../../../services/userService";
 
 const EditUser = () => {
   const { id } = useParams();
@@ -12,33 +9,28 @@ const EditUser = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    password: "",
     role: "receptionist"
   });
 
-  const [error, setError] = useState("");
-
   useEffect(() => {
-    loadUser();
-  }, [id]);
+    const users = JSON.parse(
+      localStorage.getItem("users") || "[]"
+    );
 
-  const loadUser = async () => {
-    try {
-      const response = await getUserById(id);
+    const selectedUser = users.find(
+      (user) => String(user.id) === String(id)
+    );
 
-      const user =
-        response.data?.data ||
-        response.data?.user ||
-        response.data;
-
+    if (selectedUser) {
       setFormData({
-        name: user.name || "",
-        email: user.email || "",
-        role: user.role || "receptionist"
+        name: selectedUser.name || "",
+        email: selectedUser.email || "",
+        password: selectedUser.password || "",
+        role: selectedUser.role || "receptionist"
       });
-    } catch (err) {
-      setError("User data could not be loaded.");
     }
-  };
+  }, [id]);
 
   const handleChange = (e) => {
     setFormData({
@@ -47,56 +39,105 @@ const EditUser = () => {
     });
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
 
-    try {
-      await updateUser(id, formData);
-      alert("User updated successfully!");
-      navigate("/admin/users");
-    } catch (err) {
-      setError(
-        err.response?.data?.message || "Update failed."
-      );
+    const users = JSON.parse(
+      localStorage.getItem("users") || "[]"
+    );
+
+    const emailExists = users.some(
+      (user) =>
+        user.email === formData.email &&
+        String(user.id) !== String(id)
+    );
+
+    if (emailExists) {
+      alert("Email already exists!");
+      return;
     }
+
+    const updatedUsers = users.map((user) =>
+      String(user.id) === String(id)
+        ? { ...user, ...formData }
+        : user
+    );
+
+    localStorage.setItem(
+      "users",
+      JSON.stringify(updatedUsers)
+    );
+
+    alert("User updated successfully!");
+    navigate("/admin/users");
   };
 
   return (
-    <div className="form-container">
+    <div className="page-container">
       <h2>Edit User</h2>
 
-      {error && <p className="error-text">{error}</p>}
+      <form onSubmit={handleSubmit} className="form-container">
 
-      <form onSubmit={handleSubmit}>
-        <label>Name</label>
-        <input
-          name="name"
-          value={formData.name}
-          onChange={handleChange}
-          required
-        />
+        <div className="form-group">
+          <label>Name</label>
+          <input
+            type="text"
+            name="name"
+            value={formData.name}
+            onChange={handleChange}
+            required
+          />
+        </div>
 
-        <label>Email</label>
-        <input
-          type="email"
-          name="email"
-          value={formData.email}
-          onChange={handleChange}
-          required
-        />
+        <div className="form-group">
+          <label>Email</label>
+          <input
+            type="email"
+            name="email"
+            value={formData.email}
+            onChange={handleChange}
+            required
+          />
+        </div>
 
-        <label>Role</label>
-        <select
-          name="role"
-          value={formData.role}
-          onChange={handleChange}
+        <div className="form-group">
+          <label>Password</label>
+          <input
+            type="password"
+            name="password"
+            value={formData.password}
+            onChange={handleChange}
+            required
+          />
+        </div>
+
+        <div className="form-group">
+          <label>Role</label>
+          <select
+            name="role"
+            value={formData.role}
+            onChange={handleChange}
+            required
+          >
+            <option value="admin">Admin</option>
+            <option value="receptionist">Receptionist</option>
+            <option value="technician">Technician</option>
+            <option value="customer">Customer</option>
+          </select>
+        </div>
+
+        <button type="submit" className="btn btn-primary">
+          Update User
+        </button>
+
+        <button
+          type="button"
+          className="btn btn-secondary"
+          onClick={() => navigate("/admin/users")}
         >
-          <option value="admin">Admin</option>
-          <option value="receptionist">Receptionist</option>
-          <option value="technician">Technician</option>
-        </select>
+          Cancel
+        </button>
 
-        <button type="submit">Update User</button>
       </form>
     </div>
   );

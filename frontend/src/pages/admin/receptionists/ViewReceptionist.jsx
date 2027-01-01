@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { getUserById } from "../../../services/userService";
+import userService from "../../../services/userService";
 
 const ViewReceptionist = () => {
   const { id } = useParams();
@@ -9,7 +9,7 @@ const ViewReceptionist = () => {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    getUserById(id)
+    userService.getUserById(id)
       .then((response) => {
         const data =
           response.data?.data ||

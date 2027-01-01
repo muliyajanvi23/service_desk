@@ -1,19 +1,37 @@
 import api from "./api";
 
-// Daily Report
-export const getDailyReport = async () => {
-  const response = await api.get("/reports/daily");
-  return response.data;
+const reportService = {
+  // Get Dashboard Summary
+  getDashboardSummary: async () => {
+    return await api.get("/admin/dashboard");
+  },
+
+  // Get Daily Report
+  getDailyReport: async (date) => {
+    return await api.get(`/reports/daily?date=${date}`);
+  },
+
+  // Get Monthly Report
+  getMonthlyReport: async (month, year) => {
+    return await api.get(
+      `/reports/monthly?month=${month}&year=${year}`
+    );
+  },
+
+  // Get Yearly Report
+  getYearlyReport: async (year) => {
+    return await api.get(`/reports/yearly?year=${year}`);
+  },
+
+  // Get Repair Report
+  getRepairReport: async () => {
+    return await api.get("/reports/repairs");
+  },
+
+  // Get Payment Report
+  getPaymentReport: async () => {
+    return await api.get("/reports/payments");
+  },
 };
 
-// Monthly Report
-export const getMonthlyReport = async () => {
-  const response = await api.get("/reports/monthly");
-  return response.data;
-};
-
-// Yearly Report
-export const getYearlyReport = async () => {
-  const response = await api.get("/reports/yearly");
-  return response.data;
-};
+export default reportService;

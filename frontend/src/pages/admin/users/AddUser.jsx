@@ -1,6 +1,6 @@
+
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { createUser } from "../../../services/userService";
 
 const AddUser = () => {
   const navigate = useNavigate();
@@ -12,8 +12,6 @@ const AddUser = () => {
     role: "receptionist"
   });
 
-  const [error, setError] = useState("");
-
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -21,65 +19,107 @@ const AddUser = () => {
     });
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
 
-    try {
-      await createUser(formData);
-      alert("User added successfully!");
-      navigate("/admin/users");
-    } catch (err) {
-      setError(
-        err.response?.data?.message || "User creation failed."
-      );
+    const users = JSON.parse(
+      localStorage.getItem("users") || "[]"
+    );
+
+    const emailExists = users.some(
+      (user) => user.email === formData.email
+    );
+
+    if (emailExists) {
+      alert("Email already exists!");
+      return;
     }
+
+    const newUser = {
+      id: Date.now().toString(),
+      ...formData
+    };
+
+    users.push(newUser);
+
+    localStorage.setItem(
+      "users",
+      JSON.stringify(users)
+    );
+
+    alert("User added successfully!");
+    navigate("/admin/users");
   };
 
   return (
-    <div className="form-container">
-      <h2>Add User</h2>
+    <div className="page-container">
+      <h2>Add New User</h2>
 
-      {error && <p className="error-text">{error}</p>}
+      <form onSubmit={handleSubmit} className="form-container">
 
-      <form onSubmit={handleSubmit}>
-        <label>Name</label>
-        <input
-          name="name"
-          value={formData.name}
-          onChange={handleChange}
-          required
-        />
+        <div className="form-group">
+          <label>Name</label>
+          <input
+            type="text"
+            name="name"
+            value={formData.name}
+            onChange={handleChange}
+            placeholder="Enter name"
+            required
+          />
+        </div>
 
-        <label>Email</label>
-        <input
-          type="email"
-          name="email"
-          value={formData.email}
-          onChange={handleChange}
-          required
-        />
+        <div className="form-group">
+          <label>Email</label>
+          <input
+            type="email"
+            name="email"
+            value={formData.email}
+            onChange={handleChange}
+            placeholder="Enter email"
+            required
+          />
+        </div>
 
-        <label>Password</label>
-        <input
-          type="password"
-          name="password"
-          value={formData.password}
-          onChange={handleChange}
-          required
-        />
+        <div className="form-group">
+          <label>Password</label>
+          <input
+            type="password"
+            name="password"
+            value={formData.password}
+            onChange={handleChange}
+            placeholder="Enter password"
+            required
+          />
+        </div>
 
-        <label>Role</label>
-        <select
-          name="role"
-          value={formData.role}
-          onChange={handleChange}
+        <div className="form-group">
+          <label>Role</label>
+          <select
+            name="role"
+            value={formData.role}
+            onChange={handleChange}
+            required
+          >
+            <option value="admin">Admin</option>
+            <option value="receptionist">Receptionist</option>
+            <option value="technician">Technician</option>
+            <option value="customer">Customer</option>
+          </select>
+        </div>
+
+        <button type="submit" className="btn btn-primary">
+          Add User
+        </button>
+
+        <button
+          type="button"
+          className="btn btn-secondary"
+          onClick={() => navigate("/admin/users")}
         >
-          <option value="admin">Admin</option>
-          <option value="receptionist">Receptionist</option>
-          <option value="technician">Technician</option>
-        </select>
+          Cancel
+        </button>
 
-        <button type="submit">Save User</button>
       </form>
     </div>
   );

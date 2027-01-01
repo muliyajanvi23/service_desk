@@ -1,9 +1,7 @@
+
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import {
-  getUserById,
-  updateUser
-} from "../../../services/userService";
+import userService from "../../../services/userService";
 
 const EditReceptionist = () => {
   const { id } = useParams();
@@ -15,6 +13,7 @@ const EditReceptionist = () => {
   });
 
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     loadReceptionist();
@@ -22,14 +21,17 @@ const EditReceptionist = () => {
 
   const loadReceptionist = async () => {
     try {
-      const response = await getUserById(id);
+      setLoading(true);
+      setError("");
+
+      const response = await userService.getUserById(id);
 
       const user =
         response.data?.data ||
         response.data?.user ||
         response.data;
 
-      if (user.role !== "receptionist") {
+      if (!user || user.role !== "receptionist") {
         setError("Receptionist not found.");
         return;
       }
@@ -38,8 +40,14 @@ const EditReceptionist = () => {
         name: user.name || "",
         email: user.email || ""
       });
+
     } catch (err) {
-      setError("Unable to load receptionist.");
+      setError(
+        err.response?.data?.message ||
+        "Unable to load receptionist."
+      );
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -54,11 +62,14 @@ const EditReceptionist = () => {
     e.preventDefault();
 
     try {
-      await updateUser(id, formData);
+      setError("");
+
+      await userService.updateUser(id, formData);
 
       alert("Receptionist updated successfully!");
 
       navigate("/admin/receptionists");
+
     } catch (err) {
       setError(
         err.response?.data?.message ||
@@ -67,15 +78,25 @@ const EditReceptionist = () => {
     }
   };
 
+  if (loading) {
+    return <p>Loading receptionist...</p>;
+  }
+
   return (
     <div className="form-container">
+
       <h2>Edit Receptionist</h2>
 
-      {error && <p className="error-text">{error}</p>}
+      {error && (
+        <p className="error-text">{error}</p>
+      )}
 
       <form onSubmit={handleSubmit}>
+
         <label>Name</label>
+
         <input
+          type="text"
           name="name"
           value={formData.name}
           onChange={handleChange}
@@ -83,6 +104,7 @@ const EditReceptionist = () => {
         />
 
         <label>Email</label>
+
         <input
           type="email"
           name="email"
@@ -94,7 +116,16 @@ const EditReceptionist = () => {
         <button type="submit">
           Update Receptionist
         </button>
+
+        <button
+          type="button"
+          onClick={() => navigate("/admin/receptionists")}
+        >
+          Cancel
+        </button>
+
       </form>
+
     </div>
   );
 };

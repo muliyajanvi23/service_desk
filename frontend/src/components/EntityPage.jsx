@@ -23,19 +23,25 @@ const EntityPage = ({
 
       const response = await getData();
 
-      const records =
-        response.data?.data ||
-        response.data?.users ||
-        response.data?.customers ||
-        response.data?.technicians ||
-        response.data?.repairs ||
-        response.data ||
-        [];
+      const payload = Array.isArray(response)
+        ? response
+        : response?.data?.data ||
+          response?.data?.users ||
+          response?.data?.customers ||
+          response?.data?.technicians ||
+          response?.data?.repairs ||
+          response?.data ||
+          response?.users ||
+          response?.customers ||
+          response?.technicians ||
+          response?.repairs ||
+          response?.data ||
+          [];
 
-      setData(Array.isArray(records) ? records : []);
+      setData(Array.isArray(payload) ? payload : []);
     } catch (err) {
       setError(
-        err.response?.data?.message ||
+        err.message ||
         "Data could not be loaded."
       );
     } finally {
@@ -67,7 +73,7 @@ const EntityPage = ({
       fetchData();
     } catch (err) {
       alert(
-        err.response?.data?.message ||
+        err.message ||
         "Delete failed."
       );
     }

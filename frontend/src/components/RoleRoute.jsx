@@ -1,14 +1,9 @@
 
 import React from "react";
-
-import {
-  Navigate,
-  Outlet
-} from "react-router-dom";
-
+import { Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
-const RoleRoute = ({ allowedRoles }) => {
+const RoleRoute = ({ allowedRoles, children }) => {
 
   const {
     user,
@@ -16,7 +11,6 @@ const RoleRoute = ({ allowedRoles }) => {
     isAuthenticated
   } = useAuth();
 
-  // Wait for authentication
   if (loading) {
     return (
       <div className="loader-container">
@@ -26,18 +20,15 @@ const RoleRoute = ({ allowedRoles }) => {
     );
   }
 
-  // Check Login
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
   }
 
-  // Check User Role
   if (!user || !allowedRoles.includes(user.role)) {
     return <Navigate to="/login" replace />;
   }
 
-  return <Outlet />;
-
+  return children ? children : <Outlet />;
 };
 
 export default RoleRoute;

@@ -1,37 +1,30 @@
 import api from "./api";
 
-// Get All Mobiles
-export const getAllMobiles = async () => {
-  const response = await api.get("/mobiles");
-  return response.data;
+const mobileService = {
+  // Get All Mobiles
+  getMobiles: async () => {
+    return await api.get("/mobiles");
+  },
+
+  // Get Mobile By ID
+  getMobileById: async (id) => {
+    return await api.get(`/mobiles/${id}`);
+  },
+
+  // Add Mobile
+  addMobile: async (mobileData) => {
+    return await api.post("/mobiles", mobileData);
+  },
+
+  // Update Mobile
+  updateMobile: async (id, mobileData) => {
+    return await api.put(`/mobiles/${id}`, mobileData);
+  },
+
+  // Delete Mobile
+  deleteMobile: async (id) => {
+    return await api.delete(`/mobiles/${id}`);
+  },
 };
 
-// Get Mobile By ID
-export const getMobileById = async (id) => {
-  const response = await api.get(`/mobiles/${id}`);
-  return response.data;
-};
-
-// Get Customer Mobiles
-export const getMyMobiles = async () => {
-  const response = await api.get("/mobiles/my-mobiles");
-  return response.data;
-};
-
-// Add Mobile
-export const createMobile = async (data) => {
-  const response = await api.post("/mobiles", data);
-  return response.data;
-};
-
-// Update Mobile
-export const updateMobile = async (id, data) => {
-  const response = await api.put(`/mobiles/${id}`, data);
-  return response.data;
-};
-
-// Delete Mobile
-export const deleteMobile = async (id) => {
-  const response = await api.delete(`/mobiles/${id}`);
-  return response.data;
-};
+export default mobileService;

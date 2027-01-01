@@ -12,7 +12,8 @@ const EditTechnician = () => {
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
-    specialization: ""
+    specialization: "",
+    experience: ""
   });
 
   const [error, setError] = useState("");
@@ -33,7 +34,8 @@ const EditTechnician = () => {
       setFormData({
         name: technician.name || "",
         phone: technician.phone || "",
-        specialization: technician.specialization || ""
+        specialization: technician.specialization || "",
+        experience: technician.experience ?? ""
       });
     } catch (err) {
       setError("Technician not found.");
@@ -58,7 +60,7 @@ const EditTechnician = () => {
       navigate("/admin/technicians");
     } catch (err) {
       setError(
-        err.response?.data?.message ||
+        err.message ||
         "Technician update failed."
       );
     }
@@ -91,6 +93,16 @@ const EditTechnician = () => {
         <input
           name="specialization"
           value={formData.specialization}
+          onChange={handleChange}
+          required
+        />
+
+        <label>Experience (years)</label>
+        <input
+          type="number"
+          name="experience"
+          min="0"
+          value={formData.experience}
           onChange={handleChange}
           required
         />

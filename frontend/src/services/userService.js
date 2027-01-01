@@ -1,31 +1,30 @@
 import api from "./api";
 
-// Get All Users
-export const getAllUsers = async () => {
-  const response = await api.get("/users");
-  return response.data;
+const userService = {
+  // Get All Users
+  getUsers: async () => {
+    return await api.get("/users");
+  },
+
+  // Get Single User
+  getUserById: async (id) => {
+    return await api.get(`/users/${id}`);
+  },
+
+  // Add User
+  addUser: async (userData) => {
+    return await api.post("/users", userData);
+  },
+
+  // Update User
+  updateUser: async (id, userData) => {
+    return await api.put(`/users/${id}`, userData);
+  },
+
+  // Delete User
+  deleteUser: async (id) => {
+    return await api.delete(`/users/${id}`);
+  },
 };
 
-// Get User By ID
-export const getUserById = async (id) => {
-  const response = await api.get(`/users/${id}`);
-  return response.data;
-};
-
-// Create User
-export const createUser = async (data) => {
-  const response = await api.post("/users", data);
-  return response.data;
-};
-
-// Update User
-export const updateUser = async (id, data) => {
-  const response = await api.put(`/users/${id}`, data);
-  return response.data;
-};
-
-// Delete User
-export const deleteUser = async (id) => {
-  const response = await api.delete(`/users/${id}`);
-  return response.data;
-};
+export default userService;

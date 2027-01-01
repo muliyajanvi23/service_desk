@@ -1,154 +1,50 @@
-
-.search-box {
-  display: flex;
+.loader-container { display: grid; min-height: 45vh; place-content: center; justify-items: center; gap: 12px; color: #78869a; }
+.loader { width: 30px; height: 30px; border: 3px solid #dfe7f3; border-top-color: #3468dc; border-radius: 50%; animation: app-loader .7s linear infinite; }
+@keyframes app-loader { to { transform: rotate(360deg); } }
+.status-badge { display: inline-flex; align-items: center; min-height: 24px; padding: 3px 9px; border-radius: 999px; background: #eef2f7; color: #536277; font-size: 10px; font-weight: 750; }
+.confirm-delete { padding: 22px; border: 1px solid #e6ebf2; border-radius: 12px; background: white; box-shadow: 0 8px 25px #18284212; }
+.pagination { display: flex; justify-content: flex-end; gap: 6px; margin-top: 16px; }
+.pagination button { min-width: 32px; min-height: 32px; padding: 5px 9px; border: 1px solid #e1e7ef; border-radius: 7px; background: white; color: #596980; }
+.pagination button.active { border-color: #3468dc; background: #3468dc; color: white; }
+.common-table .action-buttons { display: flex; flex-wrap: wrap; gap: 5px; }
+.common-table .action-buttons button { min-height: 29px; padding: 5px 8px; border: 1px solid #e1e7ef; border-radius: 6px; background: white; color: #53647c; font-size: 10px; font-weight: 700; }
+.common-table .action-buttons button:hover { border-color: #b9c9e8; background: #f4f7fd; color: #315fc5; }
+.page-container, .container { min-width: 0; }
+.page-container { width: min(100%, 1440px); margin: 0 auto; padding: 8px 0 28px; }
+.page-title { margin: 0 0 19px; color: #1b2a40; font-size: 22px; letter-spacing: -.03em; }
+.card, .details-card, .form-card { min-width: 0; padding: 20px; border: 1px solid #e6ebf2; border-radius: 13px; background: white; box-shadow: 0 6px 20px #18284209; }
+.table-container { width: 100%; overflow: auto; border: 1px solid #e6ebf2; border-radius: 11px; background: white; }
+.table-container table { min-width: 680px; }
+.page-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0 16px; }
+.page-actions > div { display: flex; min-height: 39px; align-items: center; gap: 9px; padding: 0 11px; border: 1px solid #e0e6ef; border-radius: 8px; background: white; color: #8592a5; }
+.page-actions input { min-width: 190px; border: 0; outline: 0; background: transparent; color: #35445a; }
+.page-actions > button, .primary-btn, .edit-btn, .view-btn, .delete-btn, .cancel-btn {
+  display: inline-flex;
+  min-height: 34px;
   align-items: center;
-  gap: 10px;
-  background: white;
-  border: 1px solid #d1d5db;
-  padding: 10px;
-  border-radius: 6px;
-  max-width: 350px;
-}
-
-.search-box input {
-  border: none;
-  outline: none;
-  width: 100%;
-}
-
-.edit-btn,
-.delete-btn,
-.cancel-btn {
-  border: none;
-  padding: 7px 12px;
-  border-radius: 5px;
-  margin: 3px;
-}
-
-.edit-btn {
-  background: #dbeafe;
-  color: #1d4ed8;
-}
-
-.delete-btn {
-  background: #fee2e2;
-  color: #dc2626;
-}
-
-.cancel-btn {
-  background: #e5e7eb;
-  color: #333;
-}
-
-.pagination {
-  display: flex;
   justify-content: center;
-  align-items: center;
-  gap: 15px;
-  margin-top: 20px;
+  gap: 6px;
+  padding: 7px 11px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 750;
+  transition: background .15s ease, border-color .15s ease;
 }
-
-.pagination button {
-  padding: 8px 14px;
-  border: none;
-  background: #2563eb;
-  color: white;
-  border-radius: 5px;
-}
-
-.pagination button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.status-badge {
-  display: inline-block;
-  padding: 5px 10px;
-  border-radius: 15px;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.status-pending {
-  background: #fef3c7;
-  color: #92400e;
-}
-
-.status-progress {
-  background: #dbeafe;
-  color: #1d4ed8;
-}
-
-.status-completed,
-.status-paid {
-  background: #dcfce7;
-  color: #166534;
-}
-
-.status-cancelled,
-.status-unpaid {
-  background: #fee2e2;
-  color: #991b1b;
-}
-
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 1000;
-}
-
-.confirm-modal {
-  background: white;
-  padding: 25px;
-  border-radius: 10px;
-  width: 350px;
-  max-width: 90%;
-}
-
-.confirm-modal h3 {
-  margin-bottom: 15px;
-}
-
-.confirm-modal p {
-  margin-bottom: 20px;
-}
-
-.modal-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-}
-
-.dashboard-body {
-  display: flex;
-  min-height: calc(100vh - 65px);
-}
-
-.dashboard-content {
-  flex: 1;
-  min-width: 0;
-}
-
-.page-content {
-  padding: 20px;
-  min-height: 75vh;
-}
-
-@media (max-width: 768px) {
-  .dashboard-body {
-    flex-direction: column;
-  }
-
-  .sidebar {
-    width: 100%;
-    min-height: auto;
-  }
-
-  .page-content {
-    padding: 12px;
-  }
+.primary-btn, .page-actions > button { background: #3468dc; color: #fff; }
+.primary-btn:hover, .page-actions > button:hover { background: #2757c4; }
+.edit-btn, .view-btn { border-color: #dce5f2; background: #f5f8fd; color: #4c6382; }
+.edit-btn:hover, .view-btn:hover { background: #eaf1fc; color: #315fc5; }
+.delete-btn { border-color: #f1dada; background: #fff5f5; color: #b14e4e; }
+.delete-btn:hover { background: #ffe9e9; }
+.cancel-btn { border-color: #dfe5ee; background: #fff; color: #617087; }
+.cancel-btn:hover { background: #f3f6fa; }
+.data-table { min-width: 680px; }
+.page-actions button svg, .primary-btn svg, .view-btn svg, .edit-btn svg, .delete-btn svg { font-size: 11px; }
+@media (max-width: 560px) {
+  .page-actions { align-items: stretch; flex-direction: column; }
+  .page-actions > div { width: 100%; }
+  .page-actions input { flex: 1; min-width: 0; }
+  .page-actions > button { align-self: flex-start; }
+  .card, .details-card, .form-card { padding: 15px; }
 }

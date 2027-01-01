@@ -1,21 +1,12 @@
 
 import React from "react";
-
-import {
-  Navigate,
-  Outlet
-} from "react-router-dom";
-
+import { Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
-const ProtectedRoute = () => {
+const ProtectedRoute = ({ children }) => {
 
-  const {
-    isAuthenticated,
-    loading
-  } = useAuth();
+  const { isAuthenticated, loading } = useAuth();
 
-  // Wait until authentication check completes
   if (loading) {
     return (
       <div className="loader-container">
@@ -25,14 +16,12 @@ const ProtectedRoute = () => {
     );
   }
 
-  // If user is not logged in
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
   }
 
-  // If user is logged in
-  return <Outlet />;
-
+  // Render children when provided, otherwise Outlet
+  return children ? children : <Outlet />;
 };
 
 export default ProtectedRoute;

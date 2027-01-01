@@ -14,16 +14,14 @@ const getAdminDashboard = async (req, res) => {
         const totalRepairs = await Repair.countDocuments();
 
         const pendingRepairs = await Repair.countDocuments({
-            status: "pending"
+            status: "Pending"
         });
 
         const completedRepairs = await Repair.countDocuments({
-            status: "completed"
+            status: "Completed"
         });
 
-        const payments = await Payment.find({
-            paymentStatus: "paid"
-        });
+        const payments = await Payment.find({ status: "Paid" });
 
         const totalRevenue = payments.reduce(
             (total, payment) => total + payment.amount,
